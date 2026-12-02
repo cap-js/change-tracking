@@ -28,6 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: requires-approval
     if: always() && (needs.requires-approval.result == 'success' || needs.requires-approval.result == 'skipped')
+    permissions:
+      id-token: write
+      contents: read
     concurrency:
       group: performance-tests
     name: Performance tests for ${{ matrix.node-version }} and CAP ${{ matrix.cds-version }}
@@ -46,42 +49,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Install dependencies and Cloud Foundry CLI (v8.9.0)
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libc6 wget tar
-          wget "https://packages.cloudfoundry.org/stable?release=linux64-binary&version=8.9.0&source=github-rel" -O cf-cli.tar.gz
-          tar -xvzf cf-cli.tar.gz
-          sudo mv cf /usr/local/bin/
-          sudo mv cf8 /usr/local/bin/
-          cf --version
-          cf install-plugin multiapps -f
-
-      - name: Install MTA Build Tool
-        shell: bash
-        run: npm i -g mbt
-
-      - name: Authenticate with Cloud Foundry
-        shell: bash
-        env:
-          CF_API: ${{ secrets['CF_API'] }}
-          CF_USERNAME: ${{ secrets['CF_USERNAME'] }}
-          CF_PASSWORD: ${{ secrets['CF_PASSWORD'] }}
-          CF_ORG: ${{ secrets['CF_ORG'] }}
-          CF_SPACE: ${{ secrets['CF_SPACE'] }}
-        run: |
-          for i in {1..5}; do
-            cf api "$CF_API" && \
-            cf auth && \
-            cf target -o "$CF_ORG" -s "$CF_SPACE" && break
-            echo "cf login failed, retrying ($i/5)..."
-            sleep 10
-            if [ "$i" -eq 5 ]; then
-              echo "❌ cf login failed after 5 attempts."
-              exit 1
-            fi
-          done
+      - name: Setup CF CLI, MBT and authenticate (GitHub OIDC)
+        uses: cap-js/cf-setup@c52742d9cfff538a77265af25c054758da9813da # v2.1.0
+        with:
+          api: ${{ secrets['CF_API'] }}
+          org: ${{ secrets['CF_ORG'] }}
+          space: ${{ secrets['CF_SPACE'] }}
+          origin: ${{ secrets['CF_USER_ORIGIN'] }}
+          oidc-audience: ${{ secrets['CIS_ISSUER_URI'] }}
 
       - name: Pin CDS 9 compatible stack
         if: matrix.cds-version == '9'
