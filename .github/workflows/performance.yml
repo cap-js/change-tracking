@@ -52,11 +52,11 @@ jobs:
       - name: Setup CF CLI, MBT and authenticate (GitHub OIDC)
         uses: cap-js/cf-setup@c52742d9cfff538a77265af25c054758da9813da # v2.1.0
         with:
-          api: ${{ secrets['CF_API'] }}
-          org: ${{ secrets['CF_ORG'] }}
-          space: ${{ secrets['CF_SPACE'] }}
-          origin: ${{ secrets['CF_USER_ORIGIN'] }}
-          oidc-audience: ${{ secrets['CIS_ISSUER_URI'] }}
+          api: ${{ vars.CF_API }}
+          org: ${{ vars.CF_ORG }}
+          space: ${{ vars.CF_SPACE }}
+          origin: ${{ vars.CF_USER_ORIGIN }}
+          oidc-audience: ${{ vars.CIS_ISSUER_URI }}
 
       - name: Pin CDS 9 compatible stack
         if: matrix.cds-version == '9'
@@ -133,11 +133,11 @@ jobs:
         run: |
           cat ./tests/performance/performance-tests.template.yaml | envsubst '$PERF_ACCOUNT_NAME $PERF_HOST $PERF_HANA_SECRET $PERF_RUNTIME_SECRET $PERF_HANA_SCHEMA $PERF_TEST_RUN_NAME' > performance-tests.yaml
         env:
-          PERF_ACCOUNT_NAME: ${{ secrets.PERF_ACCOUNT_NAME }}
-          PERF_HOST: ${{ secrets.PERF_HOST }}
-          PERF_HANA_SECRET: ${{ secrets.PERF_HANA_SECRET }}
-          PERF_RUNTIME_SECRET: ${{ secrets.PERF_RUNTIME_SECRET }}
-          PERF_HANA_SCHEMA: ${{ secrets.PERF_HANA_SCHEMA }}
+          PERF_ACCOUNT_NAME: ${{ vars.PERF_ACCOUNT_NAME }}
+          PERF_HOST: ${{ vars.PERF_HOST }}
+          PERF_HANA_SECRET: ${{ vars.PERF_HANA_SECRET }}
+          PERF_RUNTIME_SECRET: ${{ vars.PERF_RUNTIME_SECRET }}
+          PERF_HANA_SCHEMA: ${{ vars.PERF_HANA_SCHEMA }}
           PERF_TEST_RUN_NAME: ${{ env.PERF_TEST_RUN_NAME }}
       - name: Create performance test run
         shell: bash

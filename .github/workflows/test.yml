@@ -120,11 +120,11 @@ jobs:
       - name: Run HANA integration tests
         uses: ./.github/actions/integration-tests
         with:
-          CF_API: ${{ secrets['CF_API'] }}
-          CF_USER_ORIGIN: ${{ secrets['CF_USER_ORIGIN'] }}
-          CIS_ISSUER_URI: ${{ secrets['CIS_ISSUER_URI'] }}
-          CF_ORG: ${{ secrets['CF_ORG'] }}
-          CF_SPACE: ${{ secrets['CF_SPACE'] }}
+          CF_API: ${{ vars.CF_API }}
+          CF_USER_ORIGIN: ${{ vars.CF_USER_ORIGIN }}
+          CIS_ISSUER_URI: ${{ vars.CIS_ISSUER_URI }}
+          CF_ORG: ${{ vars.CF_ORG }}
+          CF_SPACE: ${{ vars.CF_SPACE }}
           NODE_VERSION: ${{ matrix.node-version }}
           CDS_VERSION: ${{ matrix.cds-version }}
 
