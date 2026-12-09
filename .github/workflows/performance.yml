@@ -6,11 +6,12 @@ on:
     branches: [main]
     paths-ignore:
       - '**/*.md'
-  pull_request_target:
-    branches: [main]
-    types: [reopened, synchronize, opened]
-    paths-ignore:
-      - '**/*.md'
+# REVISIT security
+#  pull_request_target:
+#    branches: [main]
+#    types: [reopened, synchronize, opened]
+#    paths-ignore:
+#      - '**/*.md'
 
 permissions:
   contents: read
