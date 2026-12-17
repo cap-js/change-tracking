@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths-ignore:
       - '**/*.md'
-# REVISIT security
+# REVISIT at a later state
 #  pull_request_target:
 #    branches: [main]
 #    types: [reopened, synchronize, opened]
