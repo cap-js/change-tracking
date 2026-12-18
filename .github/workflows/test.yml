@@ -118,7 +118,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run HANA integration tests
-        uses: ./.github/actions/integration-tests
+        uses: $/.github/actions/integration-tests
         with:
           CF_API: ${{ secrets['CF_API'] }}
           CF_USER_ORIGIN: ${{ secrets['CF_USER_ORIGIN'] }}
