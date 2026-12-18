@@ -4,11 +4,11 @@ inputs:
   CF_API:
     description: "Cloud Foundry API endpoint"
     required: true
-  CF_USERNAME:
-    description: "Cloud Foundry username"
+  CF_USER_ORIGIN:
+    description: "Origin key of the platform IdP (SAP Cloud Identity Services) for Cloud Foundry"
     required: true
-  CF_PASSWORD:
-    description: "Cloud Foundry password"
+  CIS_ISSUER_URI:
+    description: "Issuer URI of the SAP Cloud Identity Services tenant, used as audience of the GitHub OIDC token"
     required: true
   CF_ORG:
     description: "Cloud Foundry organization"
@@ -25,14 +25,14 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Setup CF CLI and authenticate
-      uses: cap-js/cf-setup@v2
+    - name: Setup CF CLI and authenticate (GitHub OIDC)
+      uses: cap-js/cf-setup@c52742d9cfff538a77265af25c054758da9813da # v2.1.0
       with:
         api: ${{ inputs.CF_API }}
         org: ${{ inputs.CF_ORG }}
         space: ${{ inputs.CF_SPACE }}
-        username: ${{ inputs.CF_USERNAME }}
-        password: ${{ inputs.CF_PASSWORD }}
+        origin: ${{ inputs.CF_USER_ORIGIN }}
+        oidc-audience: ${{ inputs.CIS_ISSUER_URI }}
 
     - name: Use Node.js ${{ inputs.NODE_VERSION}}
       uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
