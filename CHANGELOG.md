@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 ## Version 2.2.4 - Upcoming
 
 ### Fixed
+- Sanitize CDS idenfiers before generating triggers.
+    CDS identifiers can potentially contain characters which break the generated SQL.
+    Those inputs are now sanitized.
 - `cds build` no longer crashes with `Cannot read properties of undefined (reading 'projection')` for service projections on entities with parameters
 
 ## Version 2.2.3 - 2026-10-09
