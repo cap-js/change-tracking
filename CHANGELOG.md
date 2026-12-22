@@ -4,12 +4,12 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
-## Version 2.2.4 - Upcoming
+## [Unreleased]
 
 ### Fixed
 - `cds build` no longer crashes with `Cannot read properties of undefined (reading 'projection')` for service projections on entities with parameters
 
-## Version 2.2.3 - 2026-10-09
+## [2.2.3] - 2026-10-09
 
 ### Added
 - Support tracking on localized text tables. Changes to annotated localized fields (e.g. `title`, `descr`, `locale`) are linked to the parent entity's change history.
@@ -19,12 +19,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - The trigger Java code for H2 is now using the `applicationuser` session context variable for the createdBy column.
 - The trigger Java code for H2 is now using the `now` session context variable to have consistent createdAt values throughout the given transaction.
 
-## Version 2.2.2 - 2026-09-02
+## [2.2.2] - 2026-09-02
 
 ### Fixed
 - Cast the code list key to string in dynamic localization to fix `SqlError: invalid number` in service-level `ChangeView` when using HANA
 
-## Version 2.2.1 - 2026-08-27
+## [2.2.1] - 2026-08-27
 
 ### Changed
 - Generate a dedicated Java class per H2 trigger implementation and a shared `AbstractChangeTrackingTrigger` base class instead of inline trigger logic
@@ -32,7 +32,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 ### Fixed
 - Preserve v1 transaction grouping during migration by deriving `transactionID` from `changeLog_ID` instead of the seconds of `createdAt`
 
-## Version 2.2.0 - 2026-08-19
+## [2.2.0] - 2026-08-19
 
 ### Fixed
 - Prevent `/changes` navigation from leaking change history for change-tracked fields that are excluded from a service projection
@@ -41,7 +41,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Fix HANA `SqlError: invalid number` / `invalid DATE, TIME or TIMESTAMP value` when reading the Fiori change hierarchy caused by casting `valueChanged*Label` instead `valueChanged*` in `ChangeView`
 - Fix trigger generation for H2 for local CAP Java development
 
-## Version 2.1.0 - 2026-07-28
+## [2.1.0] - 2026-07-28
 
 ### Fixed
 - Prevent SQLite sidecar crash on startup in multi-tenant applications due to trigger/index deployment running before tenant tables exist
@@ -50,12 +50,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - HDI deployment failure (`invalid column name: CHANGEVIEW_0.PARENT_ENTITYKEY`) during extensibility upgrades since `enhanceModel` was not called on the tenant CSN before HANA compilation
 - Support model enhancement with `xtended` CSN flavor to support extensibility and feature toggle setups 
 
-## Version 2.0.3 - 2026-07-21
+## [2.0.3] - 2026-07-21
 
 ### Fixed
 - Skip trigger generation for localized text tables (`*.texts`)
 
-## Version 2.0.2 - 2026-07-13
+## [2.0.2] - 2026-07-13
 
 ### Fixed
 - Fix `<expr>.cds` compilation error during `cds deploy --to hana` when expression-based `@changelog` annotations (CXL) are used as objectIDs on entities with compositions
@@ -63,12 +63,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Fix missing `cds.Composition` parent entry and broken `parent_ID` links in generated triggers when a DB-level `select *` view of a parent entity inherits the same composition
 
 
-## Version 2.0.1 - 2026-06-19
+## [2.0.1] - 2026-06-19
 
 ### Fixed
 - Resolve false "Conflicting @changelog annotations" error when a service projection flattens association and inherits plain `true` instead of a specific `@changelog` annotation value (e.g., `[author.name]`) due to CDS annotation propagation
 
-## Version 2.0.0 - 2026-06-12
+## [2.0.0] - 2026-06-12
 
 ### Added
 - Trigger generation for SQLite, HANA, Postgres and H2 to perform change tracking on the database level
@@ -112,27 +112,27 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Removed configuration option `considerLocalizedValues`
 - Information about which service a change originated from
 
-## Version 1.1.4 - 2025-12-03
+## [1.1.4] - 2025-12-03
 
 ### Fixed
 - Server no longer crashes when after a DB migration the service name or attribute name change
 - Fix crash when applications uses feature toogles or extensibility
 
 
-## Version 1.1.3 - 2025-10-27
+## [1.1.3] - 2025-10-27
 
 ### Changed
 - Correctly handle changes on foreign keys when sending them via the document notation on an API level.
 
 
-## Version 1.1.2 - 2025-10-23
+## [1.1.2] - 2025-10-23
 
 ### Fixed
 
 - Support single keys which are not named `ID`
 
 
-## Version 1.1.1 - 2025-10-17
+## [1.1.1] - 2025-10-17
 
 ### Added
 
@@ -144,7 +144,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Correct localisation for `cds.Date`, `cds.Time`, `cds.DateTime` and `cds.Timestamp` properties
 
 
-## Version 1.1.0 - 2025-10-13
+## [1.1.0] - 2025-10-13
 
 ### Added
 
@@ -161,7 +161,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 - Prepare for CDS9 in tests
 
-## Version 1.0.8 - 2025-03-28
+## [1.0.8] - 2025-03-28
 
 ### Added
 
@@ -188,7 +188,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Updated peer dependency from CDS7 to CDS8
 
 
-## Version 1.0.7 - 2024-08-20
+## [1.0.7] - 2024-08-20
 
 ### Added
 
@@ -214,7 +214,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Restructured Documentation
 
 
-## Version 1.0.6 - 2024-04-29
+## [1.0.6] - 2024-04-29
 
 ### Fixed
 
@@ -230,13 +230,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
  - Improved documentation of the @changelog Annotation
 
-## Version 1.0.5 - 2024-01-15
+## [1.0.5] - 2024-01-15
 
 ### Fixed
 
 - Error on HANA when logging Boolean or Numeric Data
 
-## Version 1.0.4 - 2024-01-08
+## [1.0.4] - 2024-01-08
 
 ### Added
 
@@ -251,7 +251,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Handling of associations within change tracked entities
 - Handling of change log when custom actions on child entities are called
 
-## Version 1.0.3 - 2023-11-10
+## [1.0.3] - 2023-11-10
 
 ### Added
 
@@ -263,13 +263,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 - Support cases where parent/child entries are created simultaneously.
 - Allow for lazy loading of change history table (with SAP UI5 release 1.120.0).
 
-## Version 1.0.2 - 2023-10-31
+## [1.0.2] - 2023-10-31
 
 ### Changed
 
 - In README, use view of the full change-tracking table instead of the customized one for the main image.
 
-## Version 1.0.1 - 2023-10-26
+## [1.0.1] - 2023-10-26
 
 ### Changed
 
@@ -279,7 +279,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 - Labels are looked up from the service entity (not the db entity only).
 
-## Version 1.0.0 - 2023-10-18
+## [1.0.0] - 2023-10-18
 
 ### Added
 
