@@ -2,39 +2,20 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Dry Run"
+        required: false
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
-  id-token: write
+permissions: {}
 
 jobs:
-  publish-npm:
-    runs-on: ubuntu-latest
-    environment: npm
-    steps:
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v6
-      with:
-        node-version: 24
-        registry-url: https://registry.npmjs.org/
-    - name: run tests
-      run: |
-        npm i -g @sap/cds-dk
-        npm i
-        npm run lint
-        npm run test
-    - name: Get Version
-      id: get-version
-      run: |
-        echo "version=$(npm pkg get version | tr -d '"')" >> $GITHUB_OUTPUT
-    - name: parse changelog
-      id: parse-changelog
-      uses: schwma/parse-changelog-action@1c2b2005ccf594cc3a45d33c10af4ab924d3a1c5 # v1.2.0
-      with:
-        version: '${{ steps.get-version.outputs.version }}'
-    - name: create a GitHub release
-      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
-      with:
-        tag: 'v${{ steps.get-version.outputs.version }}'
-        body: '${{ steps.parse-changelog.outputs.body }}'
-    - run: npm publish --access public --provenance
+  release:
+    uses: cap-js/.github/.github/workflows/release.yml@552da93da8003d7ebd2fdf64e8480902bc961246 #main
+    with:
+      dry-run: ${{ inputs.dry-run }}
+    permissions:
+      contents: write
+      id-token: write
