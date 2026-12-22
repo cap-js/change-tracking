@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ## Version 2.2.4 - Upcoming
 
+### Changed
+- Simplified `addSideEffects` to only take the `actions` parameter — the other parameters were unused after the side effects fix.
+
 ### Fixed
+- Corrected the side effects annotations on change-tracked entity actions so the Change History is refreshed after an action is executed. All actions now use `@Common.SideEffects.TargetEntities: [changes]`.
 - `cds build` no longer crashes with `Cannot read properties of undefined (reading 'projection')` for service projections on entities with parameters
 
 ## Version 2.2.3 - 2026-10-09
