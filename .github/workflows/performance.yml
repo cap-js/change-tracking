@@ -62,6 +62,7 @@ jobs:
         if: matrix.cds-version == '9'
         shell: bash
         run: |
+          rm -f package-lock.json
           npm pkg set "overrides.@cap-js/hana=^2"
           npm pkg set "overrides.@cap-js/sqlite=^2"
           npm pkg set "devDependencies.@sap/cds=^9"

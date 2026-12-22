@@ -58,6 +58,7 @@ jobs:
           npm pkg set "devDependencies.@sap/cds=^9"
           npm pkg set --workspace=tests/bookshop "dependencies.@sap/cds=^9"
           npm pkg set --workspace=tests/bookshop-mtx "dependencies.@sap/cds=^9"
+          rm -f package-lock.json
       - run: npm i -g @sap/cds-dk@${{ matrix.cds-version }}
       - run: npm i
       - run: cds v -i
@@ -92,6 +93,7 @@ jobs:
           npm pkg set "devDependencies.@sap/cds=^9"
           npm pkg set --workspace=tests/bookshop "dependencies.@sap/cds=^9"
           npm pkg set --workspace=tests/bookshop-mtx "dependencies.@sap/cds=^9"
+          rm -f package-lock.json
       - run: npm i -g @sap/cds-dk@${{ matrix.cds-version }}
       - run: npm i
       - run: cds v -i
@@ -161,6 +163,7 @@ jobs:
           npm pkg set "devDependencies.@sap/cds=^9"
           npm pkg set --workspace=tests/bookshop "dependencies.@sap/cds=^9"
           npm pkg set --workspace=tests/bookshop-mtx "dependencies.@sap/cds=^9"
+          rm -f package-lock.json
       - run: npm i -g @sap/cds-dk@${{ matrix.cds-version }}
       - run: npm i
       - run: cds v -i
