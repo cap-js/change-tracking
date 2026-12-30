@@ -56,8 +56,10 @@
         "preserveDeletes": false,
         "maxDisplayHierarchyDepth": 4
       },
-      "sqlite": {
-        "driver": "better-sqlite3"
+      "kinds": {
+        "sqlite": {
+          "driver": "better-sqlite3"
+        }
       }
     },
     "features": {

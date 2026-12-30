@@ -35,6 +35,9 @@
     "@cap-js/cds-test": ">=1",
     "@cap-js/cds-types": "^0"
   },
+  "overrides": {
+    "better-sqlite3": "13.0.2"
+  },
   "cds": {
     "requires": {
       "change-tracking": {
